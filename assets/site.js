@@ -24,11 +24,11 @@ const root = document.documentElement;
 function setTheme(t, save) {
   root.dataset.theme = t;
   if (save) { try { localStorage.setItem('theme', t); } catch (e) { /* storage unavailable */ } }
-  const meta = $('meta[name=theme-color]'); if (meta) meta.content = t === 'dark' ? '#0E1418' : '#1A232A';
+  const meta = $('meta[name=theme-color]'); if (meta) meta.content = '#500000';
   $$('.theme-toggle').forEach(b => b.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'));
 }
 $$('.theme-toggle').forEach(b => { b.hidden = false; b.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true)); });
-setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light', false);
+setTheme('light', false);
 
 /* ---------- Navigation ---------- */
 $$('.menu-toggle').forEach(button => {
