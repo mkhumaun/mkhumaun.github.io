@@ -705,3 +705,18 @@ html{scroll-padding-top:24px}
 @keyframes spin{to{transform:rotate(-360deg)}}
 @media(prefers-reduced-motion:reduce){.header-car{left:auto;right:6%}}
 @media(max-width:560px){.pick-hint{display:none}}
+
+/* ================= Real journal covers ================= */
+.covers{align-items:stretch}
+.cover-card a{height:100%;aspect-ratio:auto}
+.cover-card.has-img a{padding:0;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.cover-card.has-img img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.cover-cap{display:flex;flex-direction:column;flex:1;padding:16px 18px 16px}
+.cover-card.has-img .cover-kind{background:var(--accent);color:#fff}
+.cover-card.has-img .cover-journal{margin-top:12px;font:650 14px/1.3 var(--display);letter-spacing:0;color:var(--accent)}
+.cover-card.has-img .cover-title{margin-top:6px;font:500 16px/1.35 var(--serif);color:var(--ink)}
+.cover-card.has-img .cover-foot{margin-top:auto;padding-top:12px;border-top:0;color:var(--muted)}
+.cover-card.has-img a:hover{border-color:var(--accent)}
+.cover-card.is-fig img{object-fit:contain;object-position:center;background:#F3F1EE}
+.cover-card.is-fig .cover-kind{background:var(--amber);color:#1A1208}
+.cover-card.has-img:not(.is-fig) img{object-fit:contain;background:#fff}
