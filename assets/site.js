@@ -128,20 +128,25 @@ $$('.clip video').forEach(v => {
 });
 
 
-/* ---------- Vehicle figure: link the four zones with their cards ---------- */
+/* ---------- Vehicle figure: select a part to show the contribution ---------- */
 $$('.vehicle').forEach(sec => {
   const svg = $('.vehicle-svg', sec), narrow = matchMedia('(max-width: 560px)');
-  const fit = () => svg.setAttribute('viewBox', narrow.matches ? '90 122 1020 268' : '0 18 1200 378');
-  fit(); narrow.addEventListener?.('change', fit);
-  const set = z => {
-    sec.classList.toggle('focus', !!z);
-    $$('[data-zone]', sec).forEach(n => n.classList.toggle('on', !!z && n.dataset.zone === z));
+  const NAMES = { lubrication: 'Gearbox', electrified: 'Motor bearings', responsive: 'Dampers', thermal: 'Battery cooling' };
+  const select = z => {
+    $$('[data-zone]', sec).forEach(n => { n.classList.toggle('on', n.dataset.zone === z); n.classList.toggle('sel', n.dataset.zone === z); });
+    $$('.callout', sec).forEach(c => c.setAttribute('aria-pressed', String(c.dataset.zone === z)));
   };
-  $$('.zones li', sec).forEach(li => {
-    li.addEventListener('mouseenter', () => set(li.dataset.zone)); li.addEventListener('mouseleave', () => set(null));
-    li.addEventListener('focusin', () => set(li.dataset.zone)); li.addEventListener('focusout', () => set(null));
+  const fit = () => {
+    svg.setAttribute('viewBox', narrow.matches ? '90 122 1020 268' : '0 18 1200 378');
+    sec.classList.toggle('tabs', !narrow.matches); sec.classList.toggle('focus', !narrow.matches);
+    if (narrow.matches) $$('[data-zone]', sec).forEach(n => n.classList.remove('on')); else select(($('.zones li.sel', sec) || {dataset:{zone:'lubrication'}}).dataset.zone);
+  };
+  $$('.callout, .vehicle-svg .zone', sec).forEach(g => {
+    g.setAttribute('aria-label', 'Show my contribution: ' + NAMES[g.dataset.zone]);
+    g.addEventListener('click', () => select(g.dataset.zone));
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(g.dataset.zone); } });
   });
-  $$('.callout, .vehicle-svg .zone', sec).forEach(g => { g.addEventListener('mouseenter', () => set(g.dataset.zone)); g.addEventListener('mouseleave', () => set(null)); });
+  fit(); narrow.addEventListener?.('change', fit);
 });
 
 $$('[data-print-cv]').forEach(b => b.addEventListener('click', () => window.print()));
