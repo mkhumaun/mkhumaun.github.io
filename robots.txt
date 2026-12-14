@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://mkhumaun.github.io/sitemap.xml
