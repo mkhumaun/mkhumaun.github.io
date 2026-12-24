@@ -720,3 +720,20 @@ html{scroll-padding-top:24px}
 .cover-card.is-fig img{object-fit:contain;object-position:center;background:#F3F1EE}
 .cover-card.is-fig .cover-kind{background:var(--amber);color:#1A1208}
 .cover-card.has-img:not(.is-fig) img{object-fit:contain;background:#fff}
+
+/* ---------- Teaching ---------- */
+.teach-home h3{font-size:19px;margin-bottom:12px}
+.teach-home ul{list-style:none;margin:0;padding:0}
+.teach-home li{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:17px;line-height:1.4}
+.teach-home li span{font:600 14px/1.7 var(--display);color:var(--accent)}
+.teach-home+.small{margin-top:20px;color:var(--muted)}
+
+/* CV in print: black text (the maroon theme above resets these) and spacing that keeps it to four pages */
+@media print{
+  :root{--ink:#000;--ink-2:#000;--muted:#222;--line:#999;--accent:#5b1930}
+  .cv-section{margin-top:12px}
+  .cv-entry,.cv-project{margin-bottom:7px}
+  .cv-refs li{margin-bottom:5px}
+  .cv-ref-group{margin:12px 0 6px}
+  .cv-skills p{margin:0 0 6px}
+}
