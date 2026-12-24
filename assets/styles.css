@@ -726,6 +726,9 @@ html{scroll-padding-top:24px}
 .teach-home ul{list-style:none;margin:0;padding:0}
 .teach-home li{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:17px;line-height:1.4}
 .teach-home li span{font:600 14px/1.7 var(--display);color:var(--accent)}
+.teach-photo{margin:0 0 clamp(40px,5vw,64px)}
+.teach-photo img{display:block;width:100%;height:auto;border-radius:8px}
+.teach-photo figcaption{margin-top:12px;font-size:15px;color:var(--muted)}
 .cuet-intro{font-size:18px;color:var(--ink-2);max-width:42em;margin-top:16px}
 .timeline-item .cuet-paper{margin-top:12px;line-height:1.45}
 .cuet-paper span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
